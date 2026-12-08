@@ -1,0 +1,260 @@
+[
+  {
+    "action": "stage-host-rooms",
+    "data": {
+      "feed": "lodging-catalog",
+      "rows": [
+        {
+          "id": "riverside-court",
+          "zone": "riverside",
+          "beds": 1,
+          "access": "verified",
+          "routes": {
+            "weaving": 6,
+            "letterpress": 8
+          },
+          "quiet": true,
+          "checkin_first": 15,
+          "checkin_last": 22,
+          "reported_at": 1795597200
+        },
+        {
+          "id": "clocktower-house",
+          "zone": "old-town",
+          "beds": 1,
+          "access": "verified",
+          "routes": {
+            "weaving": 7,
+            "letterpress": 9
+          },
+          "quiet": true,
+          "checkin_first": 15,
+          "checkin_last": 22,
+          "reported_at": 1795597200
+        },
+        {
+          "id": "street-end-house",
+          "zone": "old-town",
+          "beds": 1,
+          "access": "verified",
+          "routes": {
+            "weaving": 22,
+            "letterpress": 24
+          },
+          "quiet": true,
+          "checkin_first": 15,
+          "checkin_last": 22,
+          "reported_at": 1795597200
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-host-catchment",
+    "data": {
+      "feed": "lodging-catalog",
+      "expected_version": 0,
+      "reason": "发布接待目录：河岸院、钟楼屋、街尾房"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "artist-one-plan",
+      "known_at": 1796551200,
+      "start_at": 1796569200,
+      "end_at": 1797001200,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "party": 1,
+      "step_free": true,
+      "maximum_minutes": 30,
+      "arrival_hour": 18,
+      "quiet_required": true,
+      "preferred_zone": "riverside"
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-residency-arrival",
+    "data": {
+      "plan_id": "artist-one-plan",
+      "option_id": "riverside-court",
+      "handoff": "artist-one-stay",
+      "actor": "op-lin",
+      "at": 1796551500
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "artist-one-stay",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796551560,
+      "note": "轮椅艺术家一入住河岸院，住到周五"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "artist-two-plan",
+      "known_at": 1796637600,
+      "start_at": 1797001200,
+      "end_at": 1798815600,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "party": 1,
+      "step_free": true,
+      "maximum_minutes": 30,
+      "arrival_hour": 18,
+      "quiet_required": true,
+      "preferred_zone": "riverside"
+    },
+    "expect": {
+      "status": "recommendations"
+    }
+  },
+  {
+    "action": "open-residency-arrival",
+    "data": {
+      "plan_id": "artist-two-plan",
+      "option_id": "riverside-court",
+      "handoff": "artist-two-stay",
+      "actor": "op-lin",
+      "at": 1796637900
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "artist-two-stay",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796637960,
+      "note": "轮椅艺术家二获批周五起住三周"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "review-placement-backfill",
+    "data": {
+      "review_id": "riverside-entrance-review",
+      "actor": "op-iris",
+      "decided_at": 1796763600,
+      "correction": {
+        "fact_id": "riverside-stairs-correction",
+        "subject": "riverside-court",
+        "recorded_at": 1796763600,
+        "effective_at": 1796083200,
+        "state": {
+          "open": true,
+          "beds": 1,
+          "access": "stairs"
+        },
+        "expected_event": 0
+      }
+    },
+    "expect": {
+      "subject": "riverside-court",
+      "correction_event": 1
+    }
+  },
+  {
+    "action": "review-placement-backfill",
+    "data": {
+      "review_id": "riverside-entrance-review",
+      "actor": "op-iris",
+      "decided_at": 1796763600,
+      "correction": {
+        "fact_id": "riverside-stairs-correction",
+        "subject": "riverside-court",
+        "recorded_at": 1796763600,
+        "effective_at": 1796083200,
+        "state": {
+          "open": true,
+          "beds": 1,
+          "access": "stairs"
+        },
+        "expected_event": 0
+      }
+    },
+    "expect": {
+      "subject": "riverside-court",
+      "correction_event": 1
+    }
+  },
+  {
+    "action": "inspect-placement-review",
+    "data": {
+      "review_id": "riverside-entrance-review"
+    },
+    "expect": {
+      "review_id": "riverside-entrance-review",
+      "subject": "riverside-court",
+      "correction_event": 1
+    }
+  },
+  {
+    "action": "inspect-claimed-slots",
+    "data": {
+      "start_at": 1797001200,
+      "end_at": 1798815600
+    },
+    "expect": {
+      "claims": [
+        {
+          "subject": "clocktower-house",
+          "start_at": 1797001200,
+          "end_at": 1798815600
+        }
+      ]
+    }
+  },
+  {
+    "action": "inspect-claimed-slots",
+    "data": {
+      "start_at": 1796569200,
+      "end_at": 1797001200
+    },
+    "expect": {
+      "claims": [
+        {
+          "subject": "riverside-court",
+          "start_at": 1796569200,
+          "end_at": 1797001200
+        }
+      ]
+    }
+  }
+]

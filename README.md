@@ -46,6 +46,7 @@ service/             业务服务包
     handoffs.py        Turn one live recommendation into a reviewed handoff, booking its claim atomically.
     host_recall.py     Recall accessible host rooms via studio catchment and an independently verified entrance index.
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
+    placements.py      Re-review approved placements after a late entrance correction, relocating future arrivals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     workflow.py        Bind the online feed, facts, planning and review operations.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试

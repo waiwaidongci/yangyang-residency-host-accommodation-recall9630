@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, operations, placements, planning
 from . import host_recall as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    placements.configure(db)
 
 
 def stage(db, data):
@@ -30,6 +31,10 @@ def transition(db, data):
     return handoffs.transition(db, data, rules)
 
 
+def review_placement(db, data):
+    return placements.review(db, data, rules)
+
+
 ACTIONS = {
     "stage-host-rooms": stage,
     "publish-host-catchment": feeds.publish,
@@ -37,6 +42,8 @@ ACTIONS = {
     "recall-residency-hosts": recommend,
     "open-residency-arrival": handoffs.open_review,
     "review-residency-arrival": transition,
+    "review-placement-backfill": review_placement,
+    "inspect-placement-review": placements.inspect,
     "inspect-proposal": planning.inspect,
     "recheck-proposal": recheck,
     "list-proposals": planning.review_queue,
