@@ -1,0 +1,128 @@
+@base = http://127.0.0.1:19806
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-host-rooms
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "willow-flat",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "elm-loft",
+      "zone": "canal",
+      "beds": 2,
+      "access": "stairs",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "train-lodge",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 8
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "dirty-door",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 20,
+      "checkin_last": 2,
+      "reported_at": 1796672800
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-host-catchment
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "expected_version": 0,
+  "reason": "发布当日整理过的来源目录"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/record-host-confirmation
+Content-Type: application/json
+
+{
+  "fact_id": "verified-1",
+  "subject": "willow-flat",
+  "recorded_at": 1796679988,
+  "effective_at": 1796679988,
+  "state": {
+    "open": true,
+    "beds": 2,
+    "access": "verified"
+  },
+  "expected_event": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recall-residency-hosts
+Content-Type: application/json
+
+{
+  "plan_id": "first-match",
+  "known_at": 1796680000,
+  "start_at": 1796680600,
+  "end_at": 1797026200,
+  "studios": [
+    "weaving",
+    "letterpress"
+  ],
+  "party": 2,
+  "step_free": true,
+  "maximum_minutes": 18,
+  "arrival_hour": 19,
+  "quiet_required": true,
+  "preferred_zone": "canal"
+}

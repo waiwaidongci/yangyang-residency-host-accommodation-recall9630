@@ -1,0 +1,280 @@
+[
+  {
+    "action": "stage-host-rooms",
+    "data": {
+      "feed": "morning-feed",
+      "rows": [
+        {
+          "id": "willow-flat",
+          "zone": "canal",
+          "beds": 2,
+          "access": "verified",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        },
+        {
+          "id": "elm-loft",
+          "zone": "canal",
+          "beds": 2,
+          "access": "stairs",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        },
+        {
+          "id": "train-lodge",
+          "zone": "canal",
+          "beds": 2,
+          "access": "verified",
+          "routes": {
+            "weaving": 8
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        },
+        {
+          "id": "dirty-door",
+          "zone": "canal",
+          "beds": 2,
+          "access": "verified",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 20,
+          "checkin_last": 2,
+          "reported_at": 1796672800
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-host-catchment",
+    "data": {
+      "feed": "morning-feed",
+      "expected_version": 0,
+      "reason": "发布当日整理过的来源目录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "record-host-confirmation",
+    "data": {
+      "fact_id": "verified-1",
+      "subject": "willow-flat",
+      "recorded_at": 1796679988,
+      "effective_at": 1796679988,
+      "state": {
+        "open": true,
+        "beds": 2,
+        "access": "verified"
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 1
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "first-match",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "party": 2,
+      "step_free": true,
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-residency-arrival",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "willow-flat",
+      "handoff": "first-review",
+      "actor": "op-lin",
+      "at": 1796680008
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "record-host-confirmation",
+    "data": {
+      "fact_id": "changed-2",
+      "subject": "willow-flat",
+      "recorded_at": 1796680020,
+      "effective_at": 1796680020,
+      "state": {
+        "open": true,
+        "beds": 2,
+        "access": "unverified"
+      },
+      "expected_event": 1
+    },
+    "expect": {
+      "event": 2
+    }
+  },
+  {
+    "action": "recheck-proposal",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "willow-flat",
+      "known_at": 1796680023
+    },
+    "expect": {
+      "validity": "no_longer_recommended"
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "first-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680025,
+      "note": "复核本地状态和候选承诺"
+    },
+    "error": 409
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "blocked-match",
+      "known_at": 1796680026,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "party": 2,
+      "step_free": true,
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "no_match"
+    }
+  },
+  {
+    "action": "record-host-confirmation",
+    "data": {
+      "fact_id": "restored-3",
+      "subject": "willow-flat",
+      "recorded_at": 1796680045,
+      "effective_at": 1796680045,
+      "state": {
+        "open": true,
+        "beds": 2,
+        "access": "verified"
+      },
+      "expected_event": 2
+    },
+    "expect": {
+      "event": 3
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "fresh-match",
+      "known_at": 1796680050,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "party": 2,
+      "step_free": true,
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "recommendations"
+    }
+  },
+  {
+    "action": "open-residency-arrival",
+    "data": {
+      "plan_id": "fresh-match",
+      "option_id": "willow-flat",
+      "handoff": "fresh-review",
+      "actor": "op-lin",
+      "at": 1796680051
+    },
+    "expect": {
+      "state": "review"
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680052,
+      "note": "复核本地状态和候选承诺"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 2,
+      "action": "complete",
+      "actor": "op-mira",
+      "at": 1797026200,
+      "note": "核对交接结果，完结本单"
+    },
+    "expect": {
+      "state": "completed",
+      "sequence": 3
+    }
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "willow-flat",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "elm-loft",
+      "zone": "canal",
+      "beds": 2,
+      "access": "stairs",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "train-lodge",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 8
+      },
+      "quiet": true,
+      "checkin_first": 17,
+      "checkin_last": 21,
+      "reported_at": 1796672800
+    },
+    {
+      "id": "dirty-door",
+      "zone": "canal",
+      "beds": 2,
+      "access": "verified",
+      "routes": {
+        "weaving": 9,
+        "letterpress": 13
+      },
+      "quiet": true,
+      "checkin_first": 20,
+      "checkin_last": 2,
+      "reported_at": 1796672800
+    }
+  ]
+}
